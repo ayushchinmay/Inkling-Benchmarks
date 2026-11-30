@@ -1,0 +1,35 @@
+status: experimental_reference
+production_validated: false
+engine: strata-inkling-0.1.71
+launcher: "0.2.22 (build 0.1.69)"
+model: Inkling-2-Mini-Unbound-v3-Q4_K_M.gguf
+model_sha256: 62a9b083b6a2ed71576b8d3c7969e7fe980900a3d1cf12058adba69fbb878977
+host: 127.0.0.1
+port: 8080
+offline: true
+context: 65536
+parallel: 1
+gpu: 0
+kv: fp16
+kv_offload: "on"
+vram_experts_gib: 7.23
+ram_experts_gib: 7.38
+vram_reserve_mib: 1792
+prefill_chunk: 512
+cpu_threads: auto
+vision: "off"
+drafting: "off"
+environment:
+  STRATA_ROUTE_TAIL_SKIP: "0"
+
+
+original_inkling:
+  status: experimental_reference
+  model: Inkling-2-Mini.gguf
+  model_sha256: cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4
+  profile: configurations/inkling64k-ref-0171.json
+  shared_runtime_settings: same as the Unbound FP16 control above
+  standard_v1_sanity_passed: 12
+  standard_v1_status: nonconforming
+  frozen_cases_passed: 13
+  frozen_cases_total: 15
