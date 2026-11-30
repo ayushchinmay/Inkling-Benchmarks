@@ -16,19 +16,19 @@ for i,eng in enumerate(colors):
  for j,case in enumerate(['prompt-4k','prompt-16k']):
   v=[float(x['total_seconds']) for x in rows if x['engine']==eng and x['case']==case];m=statistics.median(v);x=j*4+i
   ax.bar(x,m,color=colors[eng],width=.73,label=eng if j==0 else None);ax.errorbar(x,m,yerr=[[m-min(v)],[max(v)-m]],fmt='none',ecolor='#333',capsize=4);ax.annotate(f'{m:.1f} s',(x,m),xytext=(0,8),textcoords='offset points',ha='center',fontsize=10)
-title(ax,'End-to-end request time','Original Inkling · 3 runs per condition · bars median, whiskers range · 512-token cap');ax.set_yscale('log');ax.set_ylim(5,1300);ax.set_ylabel('Seconds · log scale');ax.set_xticks([1,5],['3,423 input tokens','13,775 input tokens']);ax.legend(ncol=3,loc='upper left',frameon=False);ax.grid(axis='y',alpha=.2,which='major');ax.set_axisbelow(True);save(fig,'01-engine-latency.png')
+title(ax,'End-to-end request time','Original Inkling · 3 runs per condition · bars median, whiskers range · 512-token cap');ax.set_ylim(0,760);ax.set_ylabel('Seconds · lower is better');ax.set_xticks([1,5],['3,423 input tokens','13,775 input tokens']);ax.legend(ncol=3,loc='upper left',frameon=False);ax.grid(axis='y',alpha=.2,which='major');ax.set_axisbelow(True);save(fig,'01-engine-latency.png')
 fig,axes=plt.subplots(1,2,figsize=(11,5),layout='constrained')
 for ax,metric,t in zip(axes,['prefill_tokens_per_second','decode_tokens_per_second'],['Prompt processing','Token generation']):
  for i,eng in enumerate(colors):
   v=[float(x[metric]) for x in rows if x['engine']==eng and x['case']=='prompt-16k'];m=statistics.median(v);ax.barh(i,m,color=colors[eng]);ax.text(m*1.06,i,f'{m:,.1f}',va='center',fontsize=10)
- ax.set_yticks(range(3),list(colors));ax.invert_yaxis();ax.set_xscale('log');ax.set_xlim(.8,12000);ax.set_xlabel('Tokens / second · log scale');ax.set_title(t,loc='left',fontsize=13);ax.grid(axis='x',alpha=.2);ax.set_axisbelow(True)
+ ax.set_yticks(range(3),list(colors));ax.invert_yaxis();ax.set_xscale('log');ax.set_xlim(.8,12000);ax.set_xlabel('Tokens / second · higher is better (log scale)');ax.set_title(t,loc='left',fontsize=13);ax.grid(axis='x',alpha=.2);ax.set_axisbelow(True)
 fig.suptitle('Engine throughput at 13,775 input tokens',fontsize=15,fontweight='bold');save(fig,'02-engine-throughput.png')
 fig,axes=plt.subplots(1,2,figsize=(11,4.9),layout='constrained')
 for ax,field,ttl in zip(axes,['prefill_tps','decode_tps'],['Prompt processing','Token generation']):
  for kv,color in [('fp16','#007f86'),('fp8','#c75a1e'),('k8v8','#6851a2'),('k8v4','#bb4262')]:
   data=[r for r in native if r['id'].startswith('unbound-'+kv+'-') and r['mode']=='native' and r['status']=='completed' and r['prompt_tokens'] and r[field]];data.sort(key=lambda x:float(x['prompt_tokens']))
   if data:ax.plot([int(r['prompt_tokens'])/1024 for r in data],[float(r[field]) for r in data],marker='o',markersize=4,label=kv.upper(),color=color)
- ax.set_title(ttl,loc='left',fontsize=13);ax.set_xlabel('Prompt length · thousands of tokens (Ki)');ax.set_ylabel('Tokens / second');ax.grid(alpha=.22);ax.set_ylim(bottom=0)
+ ax.set_title(ttl,loc='left',fontsize=13);ax.set_xlabel('Prompt length · thousands of tokens (Ki)');ax.set_ylabel('Tokens / second · higher is better');ax.grid(alpha=.22);ax.set_ylim(bottom=0)
 axes[0].legend(frameon=False,ncol=2,fontsize=9);fig.suptitle('Strata Unbound: context and KV format',fontsize=15,fontweight='bold');save(fig,'03-context-kv.png')
 fig,ax=plt.subplots(figsize=(10,5.2),layout='constrained')
 labels=['Original\nStrata','Unbound\nStrata','Original\nBasalt','Unbound FP8\nStrata','Unbound K8V8\nStrata','Unbound K8V4\nStrata']
@@ -40,6 +40,6 @@ fig,axes=plt.subplots(1,2,figsize=(10,4.8),layout='constrained');chosen=[next(r 
 for ax,v,t in zip(axes,vals,['Prompt processing','Token generation']):
  y=np.arange(2);ax.barh(y,v,color=['#007f86','#c75a1e']);ax.set_yticks(y,names);ax.invert_yaxis();ax.set_xlim(0,max(v)*1.35)
  for i,n in enumerate(v):ax.text(n+max(v)*.03,i,str(n),va='center')
- ax.set_title(t,loc='left',fontsize=12);ax.set_xlabel('Tokens / second');ax.grid(axis='x',alpha=.2);ax.set_axisbelow(True)
+ ax.set_title(t,loc='left',fontsize=12);ax.set_xlabel('Tokens / second · higher is better');ax.grid(axis='x',alpha=.2);ax.set_axisbelow(True)
 fig.suptitle('Strata Unbound at 49,152 tokens',fontsize=15,fontweight='bold');save(fig,'05-quality-speed-tradeoff.png')
 print('wrote five charts')

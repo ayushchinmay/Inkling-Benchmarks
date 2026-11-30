@@ -1,0 +1,13 @@
+scenario,input_tokens,first_token_seconds
+Cold,4062,21.312
+Warm,4062,0.171
+Follow-up,4166,2.922
+Cold,16357,96.109
+Warm,16357,0.344
+Follow-up,16463,6.797
+Cold,49154,309.422
+Warm,49154,1.235
+Follow-up,49259,17.75
+Cold,59010,375.516
+Warm,59010,1.172
+Follow-up,59117,20.765

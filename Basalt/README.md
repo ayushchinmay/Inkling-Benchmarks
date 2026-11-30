@@ -32,3 +32,5 @@ The community preset was interrupted after the conversation fixture when GPU fre
 The Original model profile `inkling-original-hermes-64k.json` was launched successfully at 65,536 context, and a short API request returned HTTP 200. The Unbound pack was removed at the user's request after its Basalt 0.6.0 first request failed due to an expert format error.
 
 [Hermes Desktop setup](Hermes_Desktop.md)
+
+[AirBench host-side setup record](AirBench_Setup.md)

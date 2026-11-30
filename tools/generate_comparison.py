@@ -27,8 +27,8 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.7), layout='constrained')
     for i, (label, records, color) in enumerate(sources):
         rows = [r for r in records if r['phase']=='performance' and r['case_id']=='prompt-16k']
-        for ax, key, title in [(axes[0], 'ttft_s', 'First token (seconds)'),
-                               (axes[1], 'total_s', 'Total request (seconds)')]:
+        for ax, key, title in [(axes[0], 'ttft_s', 'First token (seconds, lower is better)'),
+                               (axes[1], 'total_s', 'Total request (seconds, lower is better)')]:
             values = [r['timings'][key] for r in rows if isinstance(r['timings'].get(key), (float,int))]
             if not values:
                 ax.text(i, 1, 'not\nreported', ha='center', va='bottom', fontsize=8)
