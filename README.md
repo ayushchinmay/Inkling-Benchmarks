@@ -57,6 +57,7 @@ At 49,152 input tokens, the automatic-KV candidate measured 40.6 decode tokens/s
 - [Per-request engine measurements](data/original-engine-performance.csv), [native run data](data/benchmark_summary.csv), and [quality totals](data/quality_totals.csv), [frozen-case counts](data/frozen-quality.csv)
 - [Chart generation script](tools/frontpage_charts.py)
 
-## Launch Original Inkling
+## Launch Inkling in Hermes
 
-In a new PowerShell 7 window, run `basalt start inkling`. This local shortcut starts the tested Basalt 64K profile on `127.0.0.1:8080`. In Hermes Desktop select the `ai-research` profile and model `inkling-2-mini-sq-20`; see the [setup guide](Basalt/Hermes_Desktop.md). Qwen is not yet set up for this route.
+In a new PowerShell 7 window, run `basalt start inkling` to start **Prime v1.1** with a 65,536-token limit and dynamic vision. In Hermes Desktop select profile `ai-research` and model `inkling-2-mini-prime-v1.1`; see the [setup guide](Basalt/Hermes_Desktop.md). `basalt start original` launches the original model instead. The charts above measure the earlier Original and Unbound configurations, not Prime. Qwen has not yet been inference-tested.
+

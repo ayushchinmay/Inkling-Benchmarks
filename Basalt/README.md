@@ -21,7 +21,7 @@ A Hermes-compatible Original Inkling profile uses the same principal settings as
 
     & 'E:\Softwares\Basalt\basalt-v0.6.0-windows-x64\bin\basalt.exe' serve --config 'E:\Softwares\Basalt\inkling-original-hermes-64k.json'
 
-The profile listens on 127.0.0.1:8080 and was checked with a short successful API request. In another terminal, start Hermes with `hermes -p ai-research`.
+The original-model profile listens on 127.0.0.1:8080 and was checked with a short successful API request. Hermes now defaults to the separately tested Prime alias; select the original alias when using this original-model profile.
 
 
 
@@ -34,3 +34,7 @@ The Original model profile `inkling-original-hermes-64k.json` was launched succe
 [Hermes Desktop setup](Hermes_Desktop.md)
 
 [AirBench host-side setup record](AirBench_Setup.md)
+
+The historical AirBench setup record describes Original Inkling. Prime v1.1 is now the default Inkling shortcut and has a separate vision-enabled profile; its results are not included in the tables above.
+
+The Prime v1.1 pack was converted from the publisher's verified pre-merged checkpoint. All ten Basalt sections passed their stored checksums. Prime returned the correct answer to a simple synthetic image and produced the requested synthetic tool call. The `ai-research` Hermes CLI returned `READY`; a Desktop image attachment should still be checked by the user.

@@ -1,18 +1,12 @@
-# Using Original Inkling with Hermes Desktop
+# Using Inkling Prime with Hermes Desktop
 
-The existing `ai-research` profile is configured with model `inkling-2-mini-sq-20`, provider `lmstudio`, and endpoint `http://127.0.0.1:8080/v1`. The provider label is Hermes's existing OpenAI-compatible route; Basalt serves the API. The profile's model alias matches the tested Basalt profile.
+The `ai-research` profile is configured for model `inkling-2-mini-prime-v1.1`, with provider label `lmstudio` and endpoint `http://127.0.0.1:8080/v1`. Basalt serves this OpenAI-compatible API; LM Studio does not need to run. The default and health profiles point to the same Prime endpoint.
 
-1. Open a new PowerShell 7 window and run `basalt start inkling`. Leave this window open. The equivalent full command is:
+1. Open a new PowerShell 7 window and run `basalt start inkling`. Leave it open. If Prime is already running on port 8080, use that server rather than launching a second one.
+2. Wait for Basalt to report that it is ready, or open [the local dashboard](http://127.0.0.1:8080/).
+3. In Hermes Desktop, choose the local gateway and **ai-research** profile in the Sessions sidebar. Start a new chat, and choose `inkling-2-mini-prime-v1.1` in the composer model picker. The picker can retain a previous selection.
+4. Send a short text or image message. The server was tested with a synthetic red-square image, which it identified correctly. The Hermes native-image routing decision was also verified for the three Basalt-backed profiles; the complete Desktop attachment path still needs a user-side check.
 
-   ```powershell
-   & 'E:\Softwares\Basalt\basalt-v0.6.0-windows-x64\bin\basalt.exe' serve --config 'E:\Softwares\Basalt\inkling-original-hermes-64k.json'
-   ```
+For the original model, stop the Prime server first, then run `basalt start original` and select `inkling-2-mini-sq-20` in Hermes. Do not load both large models at once. The 64K setting is a configured context limit, not a demonstrated reliable maximum.
 
-2. Wait for the server to report that it is ready on `127.0.0.1:8080`.
-3. In Hermes Desktop, choose the local gateway and the **ai-research** profile in the Sessions sidebar profile rail. If the rail is hidden, use the **Profiles** dropdown in the status bar. Start a new chat.
-4. Check the model in the composer picker next to the microphone. The existing profile is configured for `inkling-2-mini-sq-20`; the picker can retain a prior choice, so select the configured model if necessary. Send a short test message.
-5. For the profile default, open **Settings → Model → Main model**, check **Applies to** is `ai-research`, and confirm the existing route and model. Click **Apply** if you change them. Do not change your other profiles.
-
-If the route is missing, **Settings → Providers → Custom Endpoints** can configure an OpenAI Chat Completions endpoint at `http://127.0.0.1:8080/v1` for the intended profile. Use the model ID shown by that server, save and test it, then select it under **Settings → Model**. Exact fields can vary by Desktop version.
-
-A server must be running for each Basalt model. The model's `alias` in its Basalt profile must match the model ID selected in Hermes. The Qwen Basalt model has not yet been installed or tested here; its profile and Hermes route still need to be set up. The 64K setting is a configured context limit, not a demonstrated reliable maximum.
+Qwen Flash Next's file has been downloaded and its publisher SHA-256 verified. It still requires a memory-fit and inference test before it is configured in Hermes.
