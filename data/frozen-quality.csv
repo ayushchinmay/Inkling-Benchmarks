@@ -1,0 +1,7 @@
+label,source_condition,passed,failed,invalid
+Original Strata,original-fp16-frozen,13,2,0
+Unbound Strata,unbound-fp16-frozen,15,0,0
+Original Basalt,original-basalt-frozen,14,1,0
+Unbound FP8 Strata,unbound-fp8-frozen,14,0,1
+Unbound K8V8 Strata,unbound-k8v8-frozen,13,1,1
+Unbound K8V4 Strata,unbound-k8v4-frozen,13,2,0

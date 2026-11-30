@@ -2,7 +2,7 @@
 
 The existing `ai-research` profile is configured with model `inkling-2-mini-sq-20`, provider `lmstudio`, and endpoint `http://127.0.0.1:8080/v1`. The provider label is Hermes's existing OpenAI-compatible route; Basalt serves the API. The profile's model alias matches the tested Basalt profile.
 
-1. Open PowerShell and start Basalt. Leave this window open.
+1. Open a new PowerShell 7 window and run `basalt start inkling`. Leave this window open. The equivalent full command is:
 
    ```powershell
    & 'E:\Softwares\Basalt\basalt-v0.6.0-windows-x64\bin\basalt.exe' serve --config 'E:\Softwares\Basalt\inkling-original-hermes-64k.json'
