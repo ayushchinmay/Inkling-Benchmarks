@@ -1,0 +1,14 @@
+﻿condition,observed_cases,valid,passed,fields_correct,fields_graded_valid,length_finished,timeouts,invalid_tool_calls,reasoning_loop_flags,completed,elapsed_s
+original-fp16-frozen,15,15,13,38,40,0,0,0,0,True,1137.45
+unbound-final-frozen,15,15,14,39,40,0,0,0,0,True,1367.68
+unbound-fp16-fast-frozen,15,15,14,38,40,0,0,0,0,True,1177.24
+unbound-fp16-frozen,15,15,15,40,40,0,0,0,0,True,1417.48
+unbound-fp16-heldout,12,12,12,64,64,0,0,0,0,True,3755.0
+unbound-fp16-k8v4-review,2,2,1,13,14,0,0,0,0,True,615.74
+unbound-fp16-logprobs,0,0,0,0,0,0,0,0,0,False,0
+unbound-fp16-long-repeat,3,3,2,20,21,0,0,0,0,True,1199.8
+unbound-fp8-frozen,15,14,14,33,33,0,1,0,0,True,1971.38
+unbound-fp8-logprobs,0,0,0,0,0,0,0,0,0,False,0
+unbound-k8v4-frozen,15,15,13,38,40,0,0,0,0,True,1375.49
+unbound-k8v4-k8v4-review,2,2,0,12,14,0,0,0,0,True,562.47
+unbound-k8v8-frozen,15,14,13,32,33,0,1,0,0,True,1719.48

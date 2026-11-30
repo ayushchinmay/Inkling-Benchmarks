@@ -2,6 +2,7 @@
 
 Local tests of Original Inkling 2 Mini and Inkling 2 Mini Unbound V3 across inference engines. Reports record model files and quantization, context length, host hardware, prompt lengths, generation settings, quality checks, and measurement limitations.
 
+- **[Comprehensive comparison and all charts](REPORT.md)**
 - [Strata results](Strata/README.md)
 - [Basalt results](Basalt/README.md)
 

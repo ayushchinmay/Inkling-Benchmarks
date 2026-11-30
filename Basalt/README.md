@@ -30,3 +30,5 @@ The profile listens on 127.0.0.1:8080 and was checked with a short successful AP
 The community preset was interrupted after the conversation fixture when GPU free memory reached 484 MiB, below the 500 MiB guard. Its 128.6 token/s fixture is incomplete and is not a community score. The preset does not accept custom reserve settings.
 
 The Original model profile `inkling-original-hermes-64k.json` was launched successfully at 65,536 context, and a short API request returned HTTP 200. The Unbound pack was removed at the user's request after its Basalt 0.6.0 first request failed due to an expert format error.
+
+[Hermes Desktop setup](Hermes_Desktop.md)
